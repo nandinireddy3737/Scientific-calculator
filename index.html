@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Scientific Calculator</h1>
+
+    <div class="calculator">
+      <!-- Display -->
+      <div class="display-container">
+        <input type="text" id="display" readonly placeholder="0">
+        <div id="history"></div>
+      </div>
+
+      <!-- Calculator Buttons -->
+      <div class="buttons">
+        <!-- Row 1: Memory and Clear functions -->
+        <button onclick="clearAll()" class="function-btn">AC</button>
+        <button onclick="clearDisplay()" class="function-btn">C</button>
+        <button onclick="deleteLast()" class="function-btn">⌫</button>
+        <button onclick="appendValue('/')" class="operator-btn">÷</button>
+
+        <!-- Row 2: Scientific functions -->
+        <button onclick="calculateSin()" class="scientific-btn">sin</button>
+        <button onclick="calculateCos()" class="scientific-btn">cos</button>
+        <button onclick="calculateTan()" class="scientific-btn">tan</button>
+        <button onclick="appendValue('*')" class="operator-btn">×</button>
+
+        <!-- Row 3: More scientific functions -->
+        <button onclick="calculateLog()" class="scientific-btn">log</button>
+        <button onclick="calculateLn()" class="scientific-btn">ln</button>
+        <button onclick="calculateSqrt()" class="scientific-btn">√</button>
+        <button onclick="appendValue('-')" class="operator-btn">-</button>
+
+        <!-- Row 4: Power and factorial -->
+        <button onclick="calculatePower()" class="scientific-btn">x²</button>
+        <button onclick="calculateCube()" class="scientific-btn">x³</button>
+        <button onclick="calculateFactorial()" class="scientific-btn">x!</button>
+        <button onclick="appendValue('+')" class="operator-btn">+</button>
+
+        <!-- Row 5: Numbers -->
+        <button onclick="appendValue('7')" class="number-btn">7</button>
+        <button onclick="appendValue('8')" class="number-btn">8</button>
+        <button onclick="appendValue('9')" class="number-btn">9</button>
+        <button onclick="appendValue('(')" class="function-btn">(</button>
+
+        <button onclick="appendValue('4')" class="number-btn">4</button>
+        <button onclick="appendValue('5')" class="number-btn">5</button>
+        <button onclick="appendValue('6')" class="number-btn">6</button>
+        <button onclick="appendValue(')')" class="function-btn">)</button>
+
+        <button onclick="appendValue('1')" class="number-btn">1</button>
+        <button onclick="appendValue('2')" class="number-btn">2</button>
+        <button onclick="appendValue('3')" class="number-btn">3</button>
+        <button onclick="calculatePi()" class="scientific-btn">π</button>
+
+        <button onclick="appendValue('0')" class="number-btn zero">0</button>
+        <button onclick="appendValue('.')" class="number-btn">.</button>
+        <button onclick="calculate()" class="equals-btn">=</button>
+      </div>
+    </div>
+
+    <!-- String Operations Section -->
+    <div class="string-operations">
+      <h2>String Operation</h2>
+      <div class="string-container">
+        <input type="text" id="stringInput" placeholder="Enter text to get its length">
+        <div class="string-buttons">
+          <button onclick="stringLength()" class="string-btn">Get Length</button>
+        </div>
+        <div id="stringResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
